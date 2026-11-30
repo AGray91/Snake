@@ -119,8 +119,8 @@ void AGSnake2D::Game::render(sf::RenderWindow& window)
 		return;
 
 	window.draw(m_background);
-	m_player->render(window);
 	m_apple->render(window);
+	m_player->render(window);
 }
 
 void AGSnake2D::Game::set_is_playing(bool val)
@@ -209,8 +209,8 @@ void AGSnake2D::Game::next_apple()
 	m_apple = std::make_unique<Sprite>(m_tile_size);
 	m_apple->set_colour(sf::Color::Red);
 
-	float rand_x = m_random_gen->range(0, m_rows) * m_tile_size;
-	float rand_y = m_random_gen->range(0, m_columns) * m_tile_size;
+	float rand_x = m_random_gen->range(0, m_rows - 1) * m_tile_size;
+	float rand_y = m_random_gen->range(0, m_columns - 1) * m_tile_size;
 	m_apple->set_position(sf::Vector2f(m_position.x + rand_x, m_position.y + rand_y));
 
 	m_player->add_tail(m_direction);
