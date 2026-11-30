@@ -20,6 +20,8 @@ namespace AGSnake2D
 		void update_tail();
 		void render(sf::RenderWindow& window) override;
 		void add_tail(DIRECTION direction);
+		bool check_tail_collision();
+		bool check_tail_collision(sf::Vector2f pos);
 
 	protected:
 		std::vector<sf::Vector2f> m_tail_coords;
