@@ -16,6 +16,7 @@ AGSnake2D::Game::Game(unsigned int tile_size, unsigned int rows, unsigned int co
 	m_is_playing = false;
 	m_is_visible = true;
 	m_is_first_pass = true;
+	m_controls_locked = false;
 	m_time_elapsed = 0.0f;
 
 	m_apple_caught = false;
@@ -78,10 +79,13 @@ void AGSnake2D::Game::update(float dt)
 	if (m_time_elapsed >= m_refresh_rate)
 	{
 		if (m_apple_caught)
+		{
 			next_apple();
-
+			m_player->add_tail(m_direction);
+		}
+			
 		m_player->update_tail();
-
+		
 		m_time_elapsed = 0;
 
 		if (!m_is_playing)
@@ -106,9 +110,15 @@ void AGSnake2D::Game::update(float dt)
 			break;
 		}
 
+		m_controls_locked = false;
 		
 		check_bounds();	// Check if Player has gone out of bounds...
-
+		if (m_player->check_tail_collision() && m_delegate_game_over)
+		{
+			m_is_playing = false;
+			m_delegate_game_over();
+		}
+		
 		m_apple_caught = is_apple_caught();
 	}
 }
@@ -141,6 +151,9 @@ void AGSnake2D::Game::set_position(sf::Vector2f new_pos)
 
 void AGSnake2D::Game::set_player_direction(DIRECTION _direction) 
 {
+	if (m_controls_locked)
+		return;
+
 	switch (_direction)
 	{
 	case DIRECTION::UP:
@@ -163,6 +176,8 @@ void AGSnake2D::Game::set_player_direction(DIRECTION _direction)
 			m_direction = DIRECTION::RIGHT;
 		break;
 	}
+
+	m_controls_locked = true;
 }
 
 bool AGSnake2D::Game::is_apple_caught()
@@ -205,13 +220,24 @@ void AGSnake2D::Game::check_bounds()
 
 void AGSnake2D::Game::next_apple()
 {
+	// Create new apple...
+	/*
 	m_apple.reset();
 	m_apple = std::make_unique<Sprite>(m_tile_size);
 	m_apple->set_colour(sf::Color::Red);
+	*/
+	bool spawn_found = false;
 
-	float rand_x = m_random_gen->range(0, m_rows - 1) * m_tile_size;
-	float rand_y = m_random_gen->range(0, m_columns - 1) * m_tile_size;
-	m_apple->set_position(sf::Vector2f(m_position.x + rand_x, m_position.y + rand_y));
+	while (!spawn_found)
+	{
+		float rand_x = m_random_gen->range(0, m_rows - 1) * m_tile_size;
+		float rand_y = m_random_gen->range(0, m_columns - 1) * m_tile_size;
 
-	m_player->add_tail(m_direction);
+		sf::Vector2f new_coords = sf::Vector2f(rand_x, rand_y);
+		if (!m_player->check_tail_collision(new_coords))
+		{
+			m_apple->set_position(sf::Vector2f(m_position.x + rand_x, m_position.y + rand_y));
+			spawn_found = true;
+		}
+	}
 }

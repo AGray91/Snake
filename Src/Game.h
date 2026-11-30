@@ -33,6 +33,7 @@ namespace AGSnake2D
 		bool m_is_playing;
 		bool m_is_visible;
 		bool m_is_first_pass;
+		bool m_controls_locked;
 		float m_refresh_rate;
 		float m_time_elapsed;
 
