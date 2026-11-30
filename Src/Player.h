@@ -23,5 +23,7 @@ namespace AGSnake2D
 
 	protected:
 		std::vector<sf::Vector2f> m_tail_coords;
+		const sf::Color head_colour = sf::Color::Green;
+		const sf::Color tail_colour = sf::Color{ 60, 170, 0, 255 };
 	};
 }

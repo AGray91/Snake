@@ -3,7 +3,7 @@
 AGSnake2D::Player::Player(unsigned int tile_size, unsigned int rows, unsigned int columns) : Sprite(tile_size)
 {
 	m_tail_coords.reserve(rows * columns);
-	set_colour(sf::Color::Green);
+	set_colour(head_colour);
 }
 
 void AGSnake2D::Player::update_tail()
@@ -13,7 +13,7 @@ void AGSnake2D::Player::update_tail()
 
 	for (size_t i = m_tail_coords.size() - 1; i > 0; i--)
 	{
-		m_tail_coords[i] = m_tail_coords[i--];
+		m_tail_coords[i] = m_tail_coords[i - 1];
 	}
 
 	m_tail_coords[0] = m_position;
@@ -29,7 +29,9 @@ void AGSnake2D::Player::render(sf::RenderWindow& window)
 
 	for (size_t i = 0; i < m_tail_coords.size(); i++)
 	{
-		sf::RectangleShape tail_shape(m_tail_coords[i]);
+		sf::RectangleShape tail_shape(m_shape.getSize());
+		tail_shape.setPosition(m_tail_coords[i]);
+		tail_shape.setFillColor(tail_colour);
 		window.draw(tail_shape);
 	}
 }
