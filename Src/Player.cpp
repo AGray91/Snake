@@ -126,5 +126,5 @@ bool AGSnake2D::Player::check_tail_collision(sf::Vector2f pos)
 		}
 	}
 
-	return false;
+	return retval;
 }
