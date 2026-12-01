@@ -1,9 +1,11 @@
 #include <iostream>
 #include <SFML/Graphics.hpp>
-#include "Game.h"
-#include "Main_Menu.h"
-#include "Game_Over_Menu.h"
+// #include "Game.h"
+// #include "Main_Menu.h"
+// #include "Game_Over_Menu.h"
+#include "Application.h"
 
+/*
 #define SCREEN_WIDTH	1200
 #define SCREEN_HEIGHT	800
 #define TITLE			"SNAKE"
@@ -13,14 +15,16 @@
 #define TILE_SIZE		32
 #define ROWS			21
 #define COLUMNS			21
+*/
 
 namespace AGSnake2D
 {
+	/*
 	enum EState
 	{
-		MAIN_MENU = 0,
-		GAME = 1,
-		END_MENU = 2
+		MAIN_MENU,
+		GAME,
+		END_MENU
 	};
 
 	sf::RenderWindow m_window;
@@ -45,10 +49,14 @@ namespace AGSnake2D
 
 	void start_timer();
 	void update_timer(float elasped);
+	*/
 }
 
 int main()
 {
+	AGSnake2D::Application app;
+	app.run();
+	/*
 	// Create Window...
 	AGSnake2D::m_window.create(sf::VideoMode(sf::Vector2u(SCREEN_WIDTH, SCREEN_HEIGHT)), TITLE, sf::Style::Default);
 	AGSnake2D::m_window.setFramerateLimit(FRAMERATE_LIMIT);
@@ -90,8 +98,10 @@ int main()
 	}
 
 	return 0;
+	*/
 }
 
+/*
 void AGSnake2D::input()
 {
 	while (std::optional event = m_window.pollEvent())
@@ -190,3 +200,4 @@ void AGSnake2D::update_timer(float elapsed)
 		m_state = EState::MAIN_MENU;
 	}
 }
+*/
