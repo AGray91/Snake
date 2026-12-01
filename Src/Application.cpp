@@ -1,5 +1,4 @@
 #include "Application.h"
-#include "Main_Menu.h"
 #include "Game_Over_Menu.h"
 
 void AGSnake2D::Application::run()
@@ -15,8 +14,8 @@ void AGSnake2D::Application::run()
 	m_game->bind_game_over(std::bind(&Application::end_game, this));
 
 	// Set up Main Menu UI...
-	AGSnake2D::Main_Menu::init(m_window);
-	AGSnake2D::Main_Menu::bind_play_btn_onclick(std::bind(&Application::start_game, this));
+	m_main_menu.init(m_window);
+	m_main_menu.bind_play_btn_onclick(std::bind(&Application::start_game, this));
 
 	// Set up Game Over UI...
 	AGSnake2D::Game_Over_Menu::init(m_window);
@@ -59,7 +58,7 @@ void AGSnake2D::Application::input()
 			switch (m_state)
 			{
 			case MAIN_MENU:
-				Main_Menu::handle_event(*event);
+				m_main_menu.handle_event(*event);
 				break;
 
 			case GAME:
@@ -79,7 +78,7 @@ void AGSnake2D::Application::update(float _fps)
 	switch (m_state)
 	{
 	case MAIN_MENU:
-		Main_Menu::update(m_window);
+		m_main_menu.update(m_window);
 		break;
 
 	case GAME:
@@ -99,7 +98,7 @@ void AGSnake2D::Application::render()
 	switch (m_state)
 	{
 	case MAIN_MENU:
-		AGSnake2D::Main_Menu::render(m_window);
+		m_main_menu.render(m_window);
 		break;
 
 	case GAME:
@@ -140,7 +139,7 @@ void AGSnake2D::Application::update_timer(float elapsed)
 	{
 		m_timer_time = 0.0f;
 		m_timer_active = false;
-		Main_Menu::reset();
+		m_main_menu.reset();
 		m_state = EState::MAIN_MENU;
 	}
 }

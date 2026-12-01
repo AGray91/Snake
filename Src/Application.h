@@ -2,6 +2,7 @@
 #include <SFML/Graphics.hpp>
 #include <memory>
 #include "Game.h"
+#include "Main_Menu.h"
 
 namespace AGSnake2D
 {
@@ -30,6 +31,9 @@ namespace AGSnake2D
 		sf::RenderWindow m_window;
 		sf::Clock m_clock;
 		sf::Time m_dt;
+
+		// UI
+		Main_Menu m_main_menu;
 
 		float m_fps;
 		EState m_state;
