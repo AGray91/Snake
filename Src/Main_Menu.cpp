@@ -1,20 +1,5 @@
 #include "Main_Menu.h"
 
-namespace AGSnake2D::Main_Menu
-{
-	sf::Font m_font;
-	sf::RectangleShape m_play_btn;
-
-	bool m_is_visible = false;
-	bool m_play_btn_mouse_hover = false;
-	bool m_mouse_btn_down = false;
-
-	std::function<void()> m_delegate_play_btn_onclick;
-
-	void render_title(sf::RenderWindow& window);
-	void render_play(sf::RenderWindow& window);
-}
-
 void AGSnake2D::Main_Menu::init(sf::RenderWindow& window)
 {
 	assert(m_font.openFromFile(FONT));
