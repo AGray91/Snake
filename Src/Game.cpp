@@ -20,6 +20,7 @@ AGSnake2D::Game::Game(unsigned int tile_size, unsigned int rows, unsigned int co
 	m_time_elapsed = 0.0f;
 
 	m_apple_caught = false;
+	m_apples_caught = 0;
 
 	m_direction = DIRECTION::UP;
 
@@ -80,6 +81,11 @@ void AGSnake2D::Game::update(float dt)
 	{
 		if (m_apple_caught)
 		{
+			m_apples_caught++;
+			//if (m_apples_caught >= MAX_APPLES)
+			if (m_apples_caught >= (m_rows * m_columns) -1)
+				end_game();
+
 			next_apple();
 			m_player->add_tail(m_direction);
 		}
@@ -113,11 +119,8 @@ void AGSnake2D::Game::update(float dt)
 		m_controls_locked = false;
 		
 		check_bounds();	// Check if Player has gone out of bounds...
-		if (m_player->check_tail_collision() && m_delegate_game_over)
-		{
-			m_is_playing = false;
-			m_delegate_game_over();
-		}
+		if (m_player->check_tail_collision())
+			end_game();
 		
 		m_apple_caught = is_apple_caught();
 	}
@@ -201,6 +204,14 @@ void AGSnake2D::Game::bind_game_over(std::function<void()> delegate)
 	m_delegate_game_over = delegate;
 }
 
+void AGSnake2D::Game::end_game()
+{
+	m_is_playing = false;
+
+	if (m_delegate_game_over)
+		m_delegate_game_over();
+}
+
 void AGSnake2D::Game::check_bounds()
 {
 	sf::Vector2f bg_pos = m_background.getPosition();
@@ -211,10 +222,7 @@ void AGSnake2D::Game::check_bounds()
 
 	if (p_pos.x < bg_pos.x || p_pos.y < bg_pos.y || p_size.x > bg_size.x || p_size.y > bg_size.y)
 	{
-		m_is_playing = false;
-
-		if (m_delegate_game_over)
-			m_delegate_game_over();
+		end_game();
 	}
 }
 

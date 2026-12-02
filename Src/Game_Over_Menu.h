@@ -2,7 +2,7 @@
 #include <string>
 #include <SFML/Graphics.hpp>
 
-#define FONT				"..\\..\\..\\Assets\\Fonts\\KOMIKAP_.ttf"
+#define FONT				"..\\..\\..\\Assets\\Fonts\\Kenney Future.ttf"
 #define FONT_COLOUR			sf::Color::White
 #define GAME_OVER_MESSAGE	"GAME OVER"
 #define TITLE_CHARSIZE		75

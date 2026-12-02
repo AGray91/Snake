@@ -11,6 +11,8 @@
 #define K_LEFT			sf::Keyboard::Key::A
 #define K_RIGHT			sf::Keyboard::Key::D
 
+#define MAX_APPLES		4
+
 namespace AGSnake2D
 {
 	class Game
@@ -43,6 +45,7 @@ namespace AGSnake2D
 		sf::Vector2f m_position;
 
 		bool m_apple_caught;
+		unsigned int m_apples_caught;
 
 		DIRECTION m_direction;
 
@@ -60,5 +63,6 @@ namespace AGSnake2D
 		void set_player_direction(DIRECTION _direction);
 		bool is_apple_caught();
 		void next_apple();
+		void end_game();
 	};
 }
