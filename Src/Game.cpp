@@ -220,12 +220,6 @@ void AGSnake2D::Game::check_bounds()
 
 void AGSnake2D::Game::next_apple()
 {
-	// Create new apple...
-	/*
-	m_apple.reset();
-	m_apple = std::make_unique<Sprite>(m_tile_size);
-	m_apple->set_colour(sf::Color::Red);
-	*/
 	bool spawn_found = false;
 
 	while (!spawn_found)
