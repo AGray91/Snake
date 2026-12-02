@@ -18,7 +18,7 @@ void AGSnake2D::Application::run()
 	m_main_menu.bind_play_btn_onclick(std::bind(&Application::start_game, this));
 
 	// Set up Game Over UI...
-	AGSnake2D::Game_Over_Menu::init(m_window);
+	m_game_over_menu.init(m_window);
 
 	// Set initial state...
 	m_state = AGSnake2D::EState::MAIN_MENU;
@@ -66,7 +66,7 @@ void AGSnake2D::Application::input()
 				break;
 
 			case END_MENU:
-				Game_Over_Menu::handle_event(*event);
+				m_game_over_menu.handle_event(*event);
 				break;
 			}
 		}
@@ -106,7 +106,7 @@ void AGSnake2D::Application::render()
 		break;
 
 	case END_MENU:
-		AGSnake2D::Game_Over_Menu::render(m_window);
+		m_game_over_menu.render(m_window);
 		break;
 	}
 

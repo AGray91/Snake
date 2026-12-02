@@ -3,18 +3,19 @@
 #include <memory>
 #include "Game.h"
 #include "Main_Menu.h"
+#include "Game_Over_Menu.h"
+
+#define	SCREEN_WIDTH	1200
+#define	SCREEN_HEIGHT	800
+#define	TITLE			"SNAKE"
+#define	FRAMERATE_LIMIT 60
+#define	REFRESH_RATE	0.2f
+#define	TILE_SIZE		32
+#define	ROWS			21
+#define	COLUMNS			21
 
 namespace AGSnake2D
 {
-	inline constexpr unsigned int	SCREEN_WIDTH	= 1200;
-	inline constexpr unsigned int	SCREEN_HEIGHT	= 800;
-	inline constexpr char			TITLE[]			= "SNAKE";
-	inline constexpr unsigned int	FRAMERATE_LIMIT = 60;
-	inline constexpr float			REFRESH_RATE	= 0.2f;
-	inline constexpr unsigned int	TILE_SIZE		= 32;
-	inline constexpr unsigned int	ROWS			= 21;
-	inline constexpr unsigned int	COLUMNS			= 21;
-
 	enum EState
 	{
 		MAIN_MENU,
@@ -34,6 +35,7 @@ namespace AGSnake2D
 
 		// UI
 		Main_Menu m_main_menu;
+		Game_Over_Menu m_game_over_menu;
 
 		float m_fps;
 		EState m_state;
