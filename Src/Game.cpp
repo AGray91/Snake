@@ -32,7 +32,7 @@ void AGSnake2D::Game::restart()
 	m_player.reset();
 	m_player = std::make_unique<Player>(m_tile_size, m_rows, m_columns);
 	// Place Player at the center of the game world...
-	m_player->set_position(sf::Vector2f(m_position.x + (m_rows / 2) * m_tile_size, m_position.y + (m_columns / 2) * m_tile_size));
+	m_player->set_position(sf::Vector2u(m_position.x + (m_rows / 2) * m_tile_size, m_position.y + (m_columns / 2) * m_tile_size));
 
 	// Spawn new Apple...
 	m_apple.reset();
@@ -41,7 +41,7 @@ void AGSnake2D::Game::restart()
 
 	float rand_x = m_random_gen->range(0, m_rows) * m_tile_size;
 	float rand_y = m_random_gen->range(0, m_columns) * m_tile_size;
-	m_apple->set_position(sf::Vector2f(m_position.x + rand_x, m_position.y + rand_y));
+	m_apple->set_position(sf::Vector2u(m_position.x + rand_x, m_position.y + rand_y));
 
 	// Set game playing...
 	set_is_playing(true);
@@ -94,19 +94,19 @@ void AGSnake2D::Game::update(float dt)
 		switch (m_direction)
 		{
 		case DIRECTION::UP:
-			m_player->set_position(sf::Vector2f(m_player->get_position().x, m_player->get_position().y - m_tile_size));
+			m_player->set_position(sf::Vector2u(m_player->get_position().x, m_player->get_position().y - m_tile_size));
 			break;
 
 		case DIRECTION::DOWN:
-			m_player->set_position(sf::Vector2f(m_player->get_position().x, m_player->get_position().y + m_tile_size));
+			m_player->set_position(sf::Vector2u(m_player->get_position().x, m_player->get_position().y + m_tile_size));
 			break;
 
 		case DIRECTION::LEFT:
-			m_player->set_position(sf::Vector2f(m_player->get_position().x - m_tile_size, m_player->get_position().y));
+			m_player->set_position(sf::Vector2u(m_player->get_position().x - m_tile_size, m_player->get_position().y));
 			break;
 
 		case DIRECTION::RIGHT:
-			m_player->set_position(sf::Vector2f(m_player->get_position().x + m_tile_size, m_player->get_position().y));
+			m_player->set_position(sf::Vector2u(m_player->get_position().x + m_tile_size, m_player->get_position().y));
 			break;
 		}
 
@@ -206,8 +206,8 @@ void AGSnake2D::Game::check_bounds()
 	sf::Vector2f bg_pos = m_background.getPosition();
 	sf::Vector2f bg_size = bg_pos + m_background.getSize();
 
-	sf::Vector2f p_pos = m_player->get_position();
-	sf::Vector2f p_size = p_pos + m_player->get_size();
+	sf::Vector2u p_pos = m_player->get_position();
+	sf::Vector2u p_size = p_pos + m_player->get_size();
 
 	if (p_pos.x < bg_pos.x || p_pos.y < bg_pos.y || p_size.x > bg_size.x || p_size.y > bg_size.y)
 	{
@@ -220,18 +220,19 @@ void AGSnake2D::Game::check_bounds()
 
 void AGSnake2D::Game::next_apple()
 {
-	bool spawn_found = false;
+	std::vector<sf::Vector2u> free_spaces;
 
-	while (!spawn_found)
+	for (size_t i = 0; i < m_rows; ++i)
 	{
-		float rand_x = m_random_gen->range(0, m_rows - 1) * m_tile_size;
-		float rand_y = m_random_gen->range(0, m_columns - 1) * m_tile_size;
-
-		sf::Vector2f new_coords = sf::Vector2f(rand_x, rand_y);
-		if (!m_player->check_tail_collision(new_coords))
+		for (size_t j = 0; j < m_columns; ++j)
 		{
-			m_apple->set_position(sf::Vector2f(m_position.x + rand_x, m_position.y + rand_y));
-			spawn_found = true;
+			sf::Vector2u coords(i * m_tile_size + m_position.x, j * m_tile_size + m_position.y);
+			if (!m_player->check_tail_collision(coords))
+				free_spaces.push_back(coords);
 		}
 	}
+
+	unsigned int rand_coord = m_random_gen->range(0, free_spaces.size() - 1);
+	sf::Vector2u new_coords(free_spaces[rand_coord]);
+	m_apple->set_position(new_coords);
 }
