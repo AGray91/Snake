@@ -93,7 +93,7 @@ void AGSnake2D::Main_Menu::render_play(sf::RenderWindow& window)
 	m_txt_play.setFillColor(FONT_COLOUR);
 	sf::Vector2f play_bounds = m_txt_play.getLocalBounds().size;
 	float pos_x = m_play_btn.getPosition().x + (PLAY_BTN_WIDTH - play_bounds.x) / 2;
-	float pos_y = m_play_btn.getPosition().y + (PLAY_BTN_HEIGHT - play_bounds.y) / 2;
+	float pos_y = m_play_btn.getPosition().y + (play_bounds.y / 2);
 	m_txt_play.setPosition(sf::Vector2f(pos_x, pos_y));
 
 	window.draw(m_play_btn);

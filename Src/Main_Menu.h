@@ -4,7 +4,7 @@
 #include <functional>
 
 #define	MAX_STRING_LEN	32
-#define	FONT			"..\\..\\..\\Assets\\Fonts\\KOMIKAP_.ttf"
+#define	FONT			"..\\..\\..\\Assets\\Fonts\\Kenney Future.ttf"
 #define	FONT_COLOUR		sf::Color::White
 #define	TITLE			"Snake 2D"
 #define	TITLE_CHARSIZE	75
