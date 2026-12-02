@@ -1,12 +1,5 @@
 #include "Game_Over_Menu.h"
 
-namespace AGSnake2D::Game_Over_Menu
-{
-	bool m_is_visible;
-	sf::Font m_font;
-	sf::RectangleShape m_background;
-}
-
 void AGSnake2D::Game_Over_Menu::init(sf::RenderWindow& window)
 {
 	assert(m_font.openFromFile(FONT));
