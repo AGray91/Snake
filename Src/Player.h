@@ -21,10 +21,10 @@ namespace AGSnake2D
 		void render(sf::RenderWindow& window) override;
 		void add_tail(DIRECTION direction);
 		bool check_tail_collision();
-		bool check_tail_collision(sf::Vector2f pos);
+		bool check_tail_collision(sf::Vector2u pos);
 
 	protected:
-		std::vector<sf::Vector2f> m_tail_coords;
+		std::vector<sf::Vector2u> m_tail_coords;
 		const sf::Color head_colour = sf::Color::Green;
 		const sf::Color tail_colour = sf::Color{ 60, 170, 0, 255 };
 	};
