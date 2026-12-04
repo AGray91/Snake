@@ -1,4 +1,5 @@
 #include "Game.h"
+#include <iostream>
 
 AGSnake2D::Game::Game(unsigned int tile_size, unsigned int rows, unsigned int columns, float refresh_rate)
 {
@@ -25,6 +26,9 @@ AGSnake2D::Game::Game(unsigned int tile_size, unsigned int rows, unsigned int co
 	m_direction = DIRECTION::UP;
 
 	m_random_gen = std::make_unique<Random_Gen>();
+
+	//Sound...
+	m_eat_sound.load(EAT_SOUND);
 }
 
 void AGSnake2D::Game::restart()
@@ -81,6 +85,9 @@ void AGSnake2D::Game::update(float dt)
 	{
 		if (m_apple_caught)
 		{
+			// Play eat sound...
+			m_eat_sound.play();
+
 			m_apples_caught++;
 			//if (m_apples_caught >= MAX_APPLES)
 			if (m_apples_caught >= (m_rows * m_columns) -1)
@@ -88,6 +95,7 @@ void AGSnake2D::Game::update(float dt)
 
 			next_apple();
 			m_player->add_tail(m_direction);
+			m_apple_caught = false;
 		}
 			
 		m_player->update_tail();

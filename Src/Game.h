@@ -3,6 +3,7 @@
 #include <functional>
 #include "Player.h"
 #include "Random_Gen.h"
+#include "Sound.h"
 
 // INPUT MAP
 #define K_ESCAPE		sf::Keyboard::Key::Escape
@@ -12,6 +13,8 @@
 #define K_RIGHT			sf::Keyboard::Key::D
 
 #define MAX_APPLES		4
+
+#define EAT_SOUND		"..\\..\\..\\Assets\\Sounds\\back_004.ogg"
 
 namespace AGSnake2D
 {
@@ -57,6 +60,9 @@ namespace AGSnake2D
 
 		std::unique_ptr<Player> m_player;
 		std::unique_ptr<Sprite> m_apple;
+
+		// Sound...
+		Sound m_eat_sound;
 
 		// Methods...
 		void check_bounds();
