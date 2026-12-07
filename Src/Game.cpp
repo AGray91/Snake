@@ -44,8 +44,8 @@ void AGSnake2D::Game::restart()
 	m_apple = std::make_unique<Sprite>(m_tile_size);
 	m_apple->set_colour(sf::Color::Red);
 
-	float rand_x = m_random_gen->range(0, m_rows) * m_tile_size;
-	float rand_y = m_random_gen->range(0, m_columns) * m_tile_size;
+	float rand_x = m_random_gen->range(0, m_rows - 1) * m_tile_size;
+	float rand_y = m_random_gen->range(0, m_columns - 1) * m_tile_size;
 	m_apple->set_position(sf::Vector2u(m_position.x + rand_x, m_position.y + rand_y));
 
 	// Set game playing...
@@ -79,19 +79,25 @@ void AGSnake2D::Game::input(const sf::Event& event)
 
 void AGSnake2D::Game::update(float dt)
 {
+	if (!m_is_playing)
+		return;
+
 	m_time_elapsed += dt;
 
 	if (m_time_elapsed >= m_refresh_rate)
 	{
+		m_time_elapsed = 0;
+
 		if (m_apple_caught)
 		{
 			// Play eat sound...
 			m_eat_sound.play();
 
 			m_apples_caught++;
-			//if (m_apples_caught >= MAX_APPLES)
 			if (m_apples_caught >= (m_rows * m_columns) -1)
 				end_game();
+
+			m_delegate_apple_caught();
 
 			next_apple();
 			m_player->add_tail(m_direction);
@@ -100,11 +106,6 @@ void AGSnake2D::Game::update(float dt)
 			
 		m_player->update_tail();
 		
-		m_time_elapsed = 0;
-
-		if (!m_is_playing)
-			return;
-
 		switch (m_direction)
 		{
 		case DIRECTION::UP:
@@ -139,6 +140,9 @@ void AGSnake2D::Game::render(sf::RenderWindow& window)
 	if (!m_is_visible)
 		return;
 
+	sf::Vector2f game_pos((window.getSize().x - m_rows * m_tile_size) / 2, (window.getSize().y - m_columns * m_tile_size) / 2);
+	set_position(m_position);
+
 	window.draw(m_background);
 	m_apple->render(window);
 	m_player->render(window);
@@ -147,6 +151,11 @@ void AGSnake2D::Game::render(sf::RenderWindow& window)
 void AGSnake2D::Game::set_is_playing(bool val)
 {
 	m_is_playing = val;
+}
+
+bool AGSnake2D::Game::get_is_playing()
+{
+	return m_is_playing;
 }
 
 void AGSnake2D::Game::set_is_visible(bool val)
@@ -158,6 +167,21 @@ void AGSnake2D::Game::set_position(sf::Vector2f new_pos)
 {
 	m_position = new_pos;
 	m_background.setPosition(m_position);
+}
+
+sf::Vector2f AGSnake2D::Game::get_position()
+{
+	return m_position;
+}
+
+sf::Vector2f AGSnake2D::Game::get_size()
+{
+	return sf::Vector2f(m_rows * m_tile_size,m_columns * m_tile_size);
+}
+
+unsigned int AGSnake2D::Game::get_apples_caught()
+{
+	return m_apples_caught;
 }
 
 void AGSnake2D::Game::set_player_direction(DIRECTION _direction) 
@@ -210,6 +234,11 @@ bool AGSnake2D::Game::is_apple_caught()
 void AGSnake2D::Game::bind_game_over(std::function<void()> delegate)
 {
 	m_delegate_game_over = delegate;
+}
+
+void AGSnake2D::Game::bind_apple_caught(std::function<void()> call_back)
+{
+	m_delegate_apple_caught = call_back;
 }
 
 void AGSnake2D::Game::end_game()

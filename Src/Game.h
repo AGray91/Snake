@@ -4,6 +4,7 @@
 #include "Player.h"
 #include "Random_Gen.h"
 #include "Sound.h"
+#include "UI_Game.h"
 
 // INPUT MAP
 #define K_ESCAPE		sf::Keyboard::Key::Escape
@@ -28,10 +29,15 @@ namespace AGSnake2D
 		void render(sf::RenderWindow& window);
 		void restart();
 		void set_is_playing(bool val);
+		bool get_is_playing();
 		void set_is_visible(bool val);
 		void set_position(sf::Vector2f new_pos);
+		sf::Vector2f get_position();
+		sf::Vector2f get_size();
+		unsigned int get_apples_caught();
 
 		void bind_game_over(std::function<void()> call_back);
+		void bind_apple_caught(std::function<void()> call_back);
 
 	private:
 		// Properties...
@@ -47,6 +53,9 @@ namespace AGSnake2D
 		unsigned int m_columns;
 		sf::Vector2f m_position;
 
+		// UI...
+		// UI_Game m_ui_game;
+
 		bool m_apple_caught;
 		unsigned int m_apples_caught;
 
@@ -55,6 +64,7 @@ namespace AGSnake2D
 		sf::RectangleShape m_background;
 
 		std::function<void()> m_delegate_game_over;
+		std::function<void()> m_delegate_apple_caught;
 
 		std::unique_ptr<Random_Gen> m_random_gen;
 
