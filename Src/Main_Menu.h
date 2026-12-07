@@ -32,6 +32,7 @@ namespace AGSnake2D
 
 	private:
 		sf::Font m_font;
+
 		sf::RectangleShape m_play_btn;
 
 		bool m_is_visible = false;
