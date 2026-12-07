@@ -4,6 +4,7 @@
 #include "Game.h"
 #include "Main_Menu.h"
 #include "Game_Over_Menu.h"
+#include "UI_Game.h"
 
 #define	SCREEN_WIDTH	1200
 #define	SCREEN_HEIGHT	800
@@ -36,6 +37,7 @@ namespace AGSnake2D
 		// UI
 		Main_Menu m_main_menu;
 		Game_Over_Menu m_game_over_menu;
+		UI_Game	m_ui_game;
 
 		float m_fps;
 		EState m_state;
@@ -55,5 +57,8 @@ namespace AGSnake2D
 
 		void start_timer();
 		void update_timer(float elasped);
+
+		void on_game_paused();
+		void on_apple_caught();
 	};
 }
